@@ -1,11 +1,60 @@
+import json
+import datetime
+
+def main():
+    diary_menu()
+    x = int(input('Введите цифру от 1 до 4: '))
+    if x==1:
+        add_note()
+        # elif x==2:
+        #     all_notes()
+        # elif x==3:
+        #     search_notes()
+        # elif x==4:
+        #     delete_note()
+        # else:
+        #     print('Вы вышли. Возвращайтесь снова с новыми записями!')
+        #     break
+            
+    
+    
+
+
 def diary_menu():
     print('=Добро пожаловать в Ваш дневник!=')
     print('-' * 30)
-    print('Введите цифру от 1 до 4:')
     print('1. Добавить запись')
     print('2. Просмотреть все записи')
     print('3. Поиск записи по ключевым словам')
     print('4. Удалить запись')
     print('5. Выйти из дневника')
     print('-' * 30)
-diary_menu()
+
+
+def add_note():
+    current_time = datetime.datetime.now().strftime('%d.%m.%Y %H:%M')
+    title = input('Добавьте заголовок новой записи: ')
+    text = input('Добавьте новую запись: ')
+    #формируем словарь для присвоения ключа каждому значению
+    note = { 
+            "time": current_time,
+            "title": title,
+            "text": text
+            }
+    #читаем старые записи из файла (если файл есть)
+    try: 
+        with open('Diary.json', 'r', encoding='utf-8') as file:
+            notes = json.load(file) #список старых записей
+    except (FileNotFoundError, json.JSONDecodeError):
+        notes = [] #при первом запуске файла еще не будет, и программа вылетит, поэтому создаем новый список
+    
+    notes.append(note) #записываем новую запись в список
+    
+    with open('Diary.json', 'w', encoding='utf-8') as file: 
+        json.dump(notes, file, ensure_ascii=False, indent=4)
+        
+    print('\n Запись успешно сохранена')
+    
+    
+
+main()
