@@ -4,10 +4,11 @@ import datetime
 def main():
     diary_menu()
     x = int(input('Введите цифру от 1 до 4: '))
+    #try: (защита от случайно введенной буквы)
     if x==1:
         add_note()
-        # elif x==2:
-        #     all_notes()
+    elif x==2:
+        all_notes()
         # elif x==3:
         #     search_notes()
         # elif x==4:
@@ -53,8 +54,21 @@ def add_note():
     with open('Diary.json', 'w', encoding='utf-8') as file: 
         json.dump(notes, file, ensure_ascii=False, indent=4)
         
-    print('\n Запись успешно сохранена')
-    
+    print('Запись успешно сохранена')
     
 
+def all_notes():
+    try:
+        with open('Diary.json', 'r', encoding='utf-8') as file: 
+            notes = json.load(file)
+            for index, notes in enumerate(notes, 1):
+                print('\n')
+                print(f'--- Запись №{index} ---')
+                print(f'Дата: {notes['time']}')
+                print(f'Заголовок: {notes['title']}')
+                print(f'Текст: {notes['text']}')
+    except FileNotFoundError:
+        print('Дневник пуст. Создайте новую запись')
+        return
+    
 main()
