@@ -9,10 +9,10 @@ def main():
         add_note()
     elif x==2:
         all_notes()
-        # elif x==3:
-        #     search_notes()
-        # elif x==4:
-        #     delete_note()
+    elif x==3:
+        search_notes()
+    # elif x==4:
+    #     delete_note()
         # else:
         #     print('Вы вышли. Возвращайтесь снова с новыми записями!')
         #     break
@@ -33,7 +33,7 @@ def diary_menu():
 
 
 def add_note():
-    current_time = datetime.datetime.now().strftime('%d.%m.%Y %H:%M')
+    current_time = datetime.datetime.now().strftime('%d.%m.%y')
     title = input('Добавьте заголовок новой записи: ')
     text = input('Добавьте новую запись: ')
     #формируем словарь для присвоения ключа каждому значению
@@ -61,14 +61,43 @@ def all_notes():
     try:
         with open('Diary.json', 'r', encoding='utf-8') as file: 
             notes = json.load(file)
-            for index, notes in enumerate(notes, 1):
+            for index, note in enumerate(notes, 1):
                 print('\n')
                 print(f'--- Запись №{index} ---')
-                print(f'Дата: {notes['time']}')
-                print(f'Заголовок: {notes['title']}')
-                print(f'Текст: {notes['text']}')
+                print(f'Дата: {note['time']}')
+                print(f'Заголовок: {note['title']}')
+                print(f'Текст: {note['text']}')
     except FileNotFoundError:
         print('Дневник пуст. Создайте новую запись')
         return
+
+def search_notes():
+    while True:
+        need_time=input('Введите дату для поиска в формате ДД.ММ.ГГ: ') #20.11.26
+        try: 
+            datetime.datetime.strptime(need_time, '%d.%m.%y')
+            break
+        except ValueError:
+            print('Некорректная дата. Введите в формате ДД.ММ.ГГ (Например, 20.11.26)')
+            
+    try:
+        with open ('Diary.json', 'r', encoding='utf-8') as file:
+            notes=json.load(file)
+            flag=False
+            for index, note in enumerate(notes, 1):
+                if need_time == note['time']:
+                    print(f'--- Запись №{index} ---')
+                    print(f'Дата: {note['time']}')
+                    print(f'Заголовок: {note['title']}')
+                    print(f'Текст: {note['text']}')
+                    print('\n')
+                    flag=True
+            if flag==False:
+                print('Записи с такой датой не найдено. Повторите попытку')
+    except FileNotFoundError:
+        print('Дневник пуст. Добавьте запись')
+            
+        
     
+      
 main()
