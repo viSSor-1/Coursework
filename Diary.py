@@ -2,22 +2,33 @@ import json
 import datetime
 
 def main():
-    diary_menu()
-    x = int(input('Введите цифру от 1 до 6: '))
-    #try: (защита от случайно введенной буквы)
-    if x==1:
-        add_note()
-    elif x==2:
-        all_notes()
-    elif x==3:
-        search_by_data()
-    elif x==4:
-        search_by_words()
-    elif x==5:
-        delete_note()
-        # else:
-        #     print('Вы вышли. Возвращайтесь снова с новыми записями!')
-        #     break
+    while True:
+        print('\n')
+        diary_menu()
+        try:
+            x = int(input('Введите цифру от 1 до 6: '))
+            if x==1:
+                add_note()
+            elif x==2:
+                all_notes()
+            elif x==3:
+                search_by_data()
+            elif x==4:
+                search_by_words()
+            elif x==5:
+                delete_note()
+            elif x==6:
+                print('Вы вышли. Возвращайтесь снова с новыми записями!')
+                break
+            else: 
+                print('Ошибка значения. Введите цифру от 1 до 6.')
+            input('\nНажмите Enter, чтобы вернуться в меню...')
+        except ValueError:
+            print('Ошибка значения. Вы ввели слово!')
+            input('\nНажмите Enter, чтобы вернуться в меню...')
+                    
+
+            
             
     
     
@@ -72,7 +83,7 @@ def all_notes():
                 print(f'Текст: {note['text']}')
     except FileNotFoundError:
         print('Дневник пуст. Создайте новую запись')
-        return
+        
 
 def search_by_data():
     while True:
@@ -152,7 +163,7 @@ def delete_note():
                 return
             index_delete=int(choice1) -1
             if 0 <= index_delete < len(notes):#здесь <= 0, потому что удаленный индекс становится значением меньше на 1, т.е. это защита, если в дневнике 1 запись
-                print(f'Вы точно хотите удалить? ')
+                print(f'Вы точно хотите удалить эту запись? ')
                 print('\n')
                 print(f'--- Запись №{index} ---')
                 print(f'Дата: {note['time']}')
